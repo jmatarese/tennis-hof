@@ -21,3 +21,6 @@ paper/build/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Personal agent instructions (not shared)
+CLAUDE.local.md
