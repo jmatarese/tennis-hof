@@ -10,6 +10,7 @@ reach different conclusions.
 | [Research Project Brief v0.2](UChicago_Tennis_Hall_Eligibility_Research_Project_Brief_v0.2.md) ([.docx](UChicago_Tennis_Hall_Eligibility_Research_Project_Brief_v0.2.docx)) | The research question, scope (singles, Open Era), guardrails, stress tests, deliverables. October 2026 | `\citep{brief}` |
 | [Working Paper v0.1](ITHF_Quantitative_Framework_Player_Eligibility_Working_Paper_v0.1.md) ([.docx](ITHF_Quantitative_Framework_Player_Eligibility_Working_Paper_v0.1.docx)) | The preliminary six-dimension hypothesis and its illustrative 100-point weights. September 2026 | `\citep{workingpaper}` |
 | [Decision log](decisions/README.md) | Our own ideas, decisions and experiments, each recorded with its prediction before results were run. Ongoing | — |
+| [Related work](related-work.md) | Earlier Hall-of-Fame metrics and cross-era rating methods: what to borrow, where they fall short. Ongoing | — |
 
 The `.docx` files are the originals. The `.md` files are plain-text copies
 made with `uvx --from 'markitdown[docx]' markitdown FILE.docx -o FILE.md`, so
