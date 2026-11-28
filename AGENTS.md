@@ -101,6 +101,19 @@ the evidence supports it (informs voters, never decides).
 **Phase order:** research design → data audit on a small diverse sample →
 pre-registration memo → full dataset and EDA → only then models.
 
+## Protecting the evaluation (team decisions, always apply)
+
+- **Holdout** (`docs/decisions/0001-holdout-set.md`): about 20% of players are
+  locked away until the final evaluation. Drop them from every analysis, table
+  and plot with `df[~holdout.mark(df)]` (`src/hof/holdout.py`; for matches,
+  check both `winner_id` and `loser_id`). Never show their results. Never
+  change the salt or fraction.
+- **Blind design phase** (`docs/decisions/0002-blind-design-phase.md`): until
+  the pre-registration memo is merged, never show a performance statistic
+  split, sorted or coloured by Hall status, and never check how a candidate
+  definition affects inductees as a group. Counts are fine, and so are the 16
+  stress-test players (`data/stress_tests.csv`).
+
 ## Commands
 
 - `uv run hof check` runs lint, format and tests. Run it before every push; it is what CI runs.
