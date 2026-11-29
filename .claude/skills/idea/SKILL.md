@@ -24,9 +24,10 @@ line ("Making a branch so master stays untouched").
 - If it breaks a guardrail (e.g. tuning a rule so a named player lands
   differently, using Hall status in a Hall-blind model), say so plainly and
   ask before going on.
-- Follow AGENTS.md "Protecting the evaluation": holdout players stay out of
-  everything you run or show, and during the design phase nothing is split
-  by Hall status.
+- Follow AGENTS.md "Protecting the evaluation": holdout players' own results
+  stay out of everything you show (their matches still count for their
+  opponents, decision 0003), and during the design phase nothing is split by
+  Hall status.
 - If the idea needs more than one PR (e.g. a refactor plus a method change, or
   a data change), say so and split it.
 

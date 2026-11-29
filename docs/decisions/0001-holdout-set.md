@@ -75,3 +75,7 @@ Accepted.
 until the team agrees the method is final. Then it is run once on the holdout
 and the result is reported whatever it is. The current placeholder pipeline
 (#10) doesn't apply this yet. The method that replaces it must.
+
+**Amended by 0003 (2026-11-29):** a match is no longer dropped when only the
+opponent is held out. It stays in the non-holdout player's record and in
+opponent/field-strength measures; holdout players' own results stay hidden.

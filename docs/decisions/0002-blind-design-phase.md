@@ -33,7 +33,8 @@ seeing which group is which.
 - Not allowed until the memo is merged: any performance statistic grouped,
   coloured or sorted by Hall status; any check of how a candidate definition
   affects inductees as a group.
-- Holdout players are excluded from everything (decision 0001).
+- Holdout players are excluded from everything (decision 0001; their matches
+  still count for their opponents, decision 0003).
 
 ## Options considered
 

@@ -49,9 +49,11 @@ def is_holdout(tour: str, player_id: int) -> bool:
 def mark(df: pd.DataFrame, tour: str = "tour", player_id: str = "player_id") -> pd.Series:
     """A True/False Series: which rows of `df` belong to holdout players.
 
-    Use it to drop holdout players before any analysis:
-    `players[~holdout.mark(players)]`. For matches, check both
-    `player_id="winner_id"` and `player_id="loser_id"`.
+    Compute player-level features on all matches, then drop holdout players
+    from the output: `features[~holdout.mark(features)]`. A match against a
+    held-out player stays in the opponent's record (decision 0003). To tell
+    which side of a match is held out, pass `player_id="winner_id"` or
+    `player_id="loser_id"`.
     """
     st = stress_tests()
     stress = set(zip(st["tour"], st["player_id"], strict=True))

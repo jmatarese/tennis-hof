@@ -103,11 +103,13 @@ pre-registration memo → full dataset and EDA → only then models.
 
 ## Protecting the evaluation (team decisions, always apply)
 
-- **Holdout** (`docs/decisions/0001-holdout-set.md`): about 20% of players are
-  locked away until the final evaluation. Drop them from every analysis, table
-  and plot with `df[~holdout.mark(df)]` (`src/hof/holdout.py`; for matches,
-  check both `winner_id` and `loser_id`). Never show their results. Never
-  change the salt or fraction.
+- **Holdout** (`docs/decisions/0001-holdout-set.md`, amended by `0003`): about
+  20% of players are locked away until the final evaluation. Compute
+  player-level features on all matches (a match against a held-out player
+  stays in the opponent's record and in opponent/field-strength measures),
+  then drop holdout players from every output, table and plot with
+  `df[~holdout.mark(df)]` (`src/hof/holdout.py`). Never show a held-out
+  player's own results, features or scores. Never change the salt or fraction.
 - **Blind design phase** (`docs/decisions/0002-blind-design-phase.md`): until
   the pre-registration memo is merged, never show a performance statistic
   split, sorted or coloured by Hall status, and never check how a candidate
