@@ -61,7 +61,10 @@ One value is normalised: surface `clay` becomes `Clay` (31 WTA rows from 2025).
 
 ## Open questions for the team
 
-Recorded here so they're decided on purpose, in the paper's Data section:
+The full, current list of data problems and planned additions (with counts,
+status and the decision that settles each) is
+[`docs/data-register.md`](../docs/data-register.md). The questions as first
+recorded at repo setup:
 
 - What to do with each flag above.
 - Walkovers (W/O), retirements (RET) and defaults (DEF): do they count as wins, losses, matches?

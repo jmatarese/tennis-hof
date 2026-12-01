@@ -132,6 +132,10 @@ Always use `uv run`. Never `pip install`; add dependencies with `uv add <pkg>`
   the same steps.
 - Every idea, decision and experiment gets an entry in `docs/decisions/`,
   committed *before* its results are run. Rejected ideas stay in the log too.
+- Every data problem or augmentation idea you notice gets a row in
+  `docs/data-register.md` in the same step, before you report it. Nothing found
+  goes unrecorded. Team principles that cut across decisions are in
+  `docs/principles.md`.
 - The default branch is `master`. Never commit to it. Branch, push, `gh pr create`.
   Fill in the PR template, including the prediction of what the rankings will do.
 - One idea per PR. A refactor and a method change are two PRs, so the report
