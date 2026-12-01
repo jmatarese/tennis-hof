@@ -1,0 +1,61 @@
+# Data register: every quality problem and augmentation task
+
+One row per thing we have found wrong, odd or missing in the data, and per
+thing we plan to add. **Nothing found goes unrecorded**: add a row the moment
+you notice it, even before anyone decides what to do (Brief §8: provenance and
+a quality flag per variable; §11: transparent missing-data treatment).
+
+- A row is never deleted. When it's handled, set **Status** and link the
+  decision (`docs/decisions/`) or PR.
+- Counts are from snapshot `v1` unless noted. Counting rows (how many, where)
+  is fine during the blind phase; never split them by Hall status (0002).
+- **Gap type** (principle P4, [`principles.md`](principles.md)): for anything
+  missing, say whether it is `history` (never existed), `source` (exists, but
+  not in Sackmann: an augmentation task) or `quality` (in the data but
+  unreliable). Put it in the Problem cell; `?` until the audit settles it.
+- Status: `open` (not decided) · `decided` (rule agreed, not built) ·
+  `done` (built and checked) · `wontfix` (decided to leave, with reason).
+
+## Quality problems in the source data
+
+| ID | Problem | Size (ATP / WTA) | Found | Status | Decided in |
+|---|---|---|---|---|---|
+| Q1 | Self-matches: winner id = loser id ("Unknown" vs "Unknown") | 3 / 1 | repo setup | open | #3 |
+| Q2 | A player recorded as "Unknown". Checked 2026-11-30: all ATP 1968–80, real matches against an unidentified opponent (loser unknown in 78 of 90). Gap type: `source` (historical draws name them) | 90 / 0 | repo setup | open | #3 |
+| Q3 | "Bye" rows: no match was played | 2 / 0 | repo setup | open | #3 |
+| Q4 | Rows sharing tourney_id + match_num but not identical. Checked 2026-11-30: all are distinct real matches in different rounds (match numbering restarts per round in 5 WTA events, e.g. US Open 1973 R128 and R64). Not a data error; the flag's key is too narrow (tourney_id + round + match_num is unique) | 0 / 32 | repo setup | open | #3 |
+| Q5 | Impossible values: negative stats or ages, text in number columns (`"exho"` as draw size). Checked 2026-11-30: negative ages 23 (wrong birth dates in the players file, e.g. one player accounts for 6 rows), negative `l_bpSaved` 2 (ATP Tokyo 1991), text draw size 5. Results (who won) are not affected. Gap type: `quality` | 2 / 24 | repo setup | open | #3 |
+| Q6 | A player with two different ranks in the same week. Checked 2026-11-30 (non-holdout): 760 player-weeks, 88% in 2019–2026; median gap between the two ranks 349 places; none involves a top-10 rank; no stress-test player affected. Gap type: `quality` | 1,198 / 452 ranking rows | repo setup | open | #3 |
+| Q7 | Exact duplicate ranking rows | 181 / 55 | repo setup | done: dropped in `data.load` (no information lost) | data/README |
+| Q8 | Surface `clay` in lower case | 0 / 31 (2025) | repo setup | done: normalised to `Clay` | data/README |
+| Q9 | Missing surface | 2,990 / 4,897 matches | repo setup | open | #4 |
+| Q10 | Missing birth date; some partial (day `00`) | 18,639 / 44,161 players | repo setup | open | #4 |
+| Q11 | Missing ranking points (many early weeks) | not yet counted | repo setup | open | #4 |
+| Q12 | Weekly rankings start 1973-08-27 (ATP) and 1984-01-02 (WTA; real WTA rankings began 1975). Gap type: ATP before Aug 1973 `history`; WTA 1975–83 `source` | — | repo setup | open | #5 |
+| Q13 | Pre-Open careers absent (e.g. Court shows 11 majors, not 24; Connolly has no matches). Gap type: `source` (results exist in historical records) | — | repo setup | open | #5, #9 |
+| Q14 | Malformed scores: `UNK` 256; `&nbsp;` 18 (web-scrape residue); `NA` 6; sets run together (`6-4-6-2`, `6-36-3`); spreadsheet dates (`3-Oct` = 10-3) 9 WTA; partial or uncertain (`6-4 ?-?`, trailing `?`); `Played and unfinished` | 204 / 316 non-standard strings | 2026-11-29 (#1 work) | open | #3 |
+| Q15 | Missing score | 3 / 1 | 2026-11-29 | open | #3 |
+| Q16 | `tourney_level` codes applied after the fact and inconsistently: ATP `M` back to 1968 (Masters 1000 began 1990); year-end Masters `M` 1970–89 then `F`; WTA year-end championships `F` only 1975, 2000–14, 2016+ (else `W`); WTA tiers `T2`–`T4` only 2000–08; ATP Olympics `A` 1984–2021, `O` 2024; Next Gen Finals (U21) coded `F`; Grand Slam Cup and WCT Finals coded `A` | — | 2026-11-29 | decided: codes kept as provenance only; event value measured | 0004 |
+| Q17 | 2023 ATP Tour Finals: some matches coded `A`, the rest `F` | 9 rows seen (non-holdout) | 2026-11-29 | open | 0004 (event table) |
+| Q18 | Non-tour rows in the WTA files: `CC` ITF circuits 1996–2003, `E` exhibitions 1970–87, `J` juniors, `35+H`/`50+H` seniors 2025, consolation plates (Wimbledon Plate 1968–89 etc.) | — / 1,223 + 234 + 4 + 145 + ~577 (non-holdout) | 2026-11-29 | decided: juniors, seniors, ITF circuits, plates kept, flagged, weight 0; exhibitions classified per event in A1 (top-level event with a weak field → normal weighting) | 0004 |
+| Q19 | Team events hidden inside level `A`: World Team Cup (Düsseldorf), Nations Cup, ATP Cup, United Cup, Laver Cup | ~1,000 rows | 2026-11-29 | decided: `event_type` = team event | 0004 |
+| Q20 | Non-standard scoring formats, 1968–79: pro sets (`10-7`), VASSS 31-point (`31-24`), one-set matches (`best_of = 1`) | 16 / 75 (non-holdout; 138 WTA in all) | 2026-11-29 | decided: kept, `format` recorded | 0004 |
+| Q21 | Dead rubbers can't be identified: team-event files hold singles rubbers only, so the tie score before rubbers 4–5 is unknown | all `D` ties | 2026-11-29 | decided: weight 0 once identified; needs A2 | 0004 |
+| Q22 | Codes not in Sackmann's data dictionary: level `O`, rounds `BR` (bronze/third place, 1968–74 events and Olympics), `ER` (2007 ATP round-robin experiment events) | — | repo setup / 2026-11-29 | open: meaning to confirm in audit | 0004 |
+| Q23 | Davis Cup format changes: all rubbers best-of-3 since 2019; World Group / zone structure changes | — | 2026-11-29 | open | 0004 |
+| Q24 | Inductee list is preliminary: 7 alias matches unchecked; Pancho Segura has two ids (100002, 202515); no profile URLs for the 2023–26 classes; doubles specialists in the list | 94 matched, 121 unmatched | repo setup | open | #9 |
+| Q25 | `DEF` means different things by era: ATP 1970s–80s mostly no games played (106 of 129, likely no-shows, i.e. walkovers), 1990s+ mid-match (disqualifications, e.g. McEnroe AO 1990); WTA 2010s mostly no games (21 of 22). Gap type: `quality` (conduct vs no-show not recorded) | 161 / 28 | 2026-11-29 (#2 work) | decided: mid-match defaults count as losses; no-game defaults follow the walkover rule | 0005 |
+| Q26 | Walkover and retirement rates change by era. Retirements per 1,000 matches: ATP 9.8 (1968–72) → 31.4 (2010s), WTA 6.8 → 28.8. Walkovers: ATP 25.0 → 2.5 (1980s) → 6.7 (2020s). Gap type: `?` (real change in the game and rules, or incomplete early recording) | 4,012 RET, 1,307 W/O / 2,948 RET, 1,265 W/O | 2026-11-29 | open: audit compares a sample of early draws with official records | 0005 |
+| Q27 | `Played and unfinished` / `ABD`: match not completed, winner recorded | 31 / 7 | 2026-11-29 | decided: no performance result; advancement counts | 0005 |
+## Augmentation tasks (data to add)
+
+| ID | What to add | Why | Source (candidates) | Status | Decided in |
+|---|---|---|---|---|---|
+| A1 | Event table: event × year → our `event_type`, official historical category, draw size, field strength | Replace Sackmann codes with documented categories and measured event value (Q16, Q17, Q19) | Tournament records, ATP/WTA archives; field strength computed from our data | decided | 0004 |
+| A2 | Davis Cup / BJK Cup tie results, including doubles rubbers | Identify dead rubbers (Q21) | daviscup.com, billiejeankingcup.com archives | decided | 0004 |
+| A3 | Corrected scores, each with a source | Fix Q14 where a reliable source exists; otherwise keep missing | Tournament archives, ATP/WTA match pages | open | #3 |
+| A4 | WTA weekly rankings 1975–83 | Ranking dimension for 1970s–early-80s careers (Q12) | to find | open | #5 |
+| A5 | Coverage for 1968–71 and ATP careers before rankings (1968–Aug 1973) | Brief §2 data-availability breakpoint (Q12, Q13) | to find; data audit decides | open | #5 |
+| A6 | Inductee master-set fields: tour/gender, category, profile URL | Validation metadata (Q24) | tennisfame.com | open | #9 |
+| A7 | Pre-Open careers for the separate historical validation (e.g. Connolly) | Brief §9 | to find | open | #9 |
+| A8 | Official historical tiers as metadata (Grand Prix tiers, WTA Tier I–V incl. the 1990s) | Context for A1; never a silent mapping | ATP/WTA archives | decided | 0004 |
