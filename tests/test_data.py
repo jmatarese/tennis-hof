@@ -91,3 +91,20 @@ def test_exact_duplicate_ranking_rows_are_dropped_and_conflicts_flagged(tmp_path
     ds = _write(tmp_path, "atp", rankings=edit)
     assert len(ds.rankings) == len(before.rankings) + 1  # the exact twin is gone
     assert ds.rankings["flag_conflicting_duplicate"].sum() == 2
+
+
+def test_same_match_num_in_different_rounds_is_not_a_duplicate(tmp_path):
+    # Sackmann restarts match_num every round, so only a repeat within a round is flagged.
+    def edit(f):
+        df = pd.read_csv(f, dtype=str)
+        other_round = df.iloc[[0]].copy()
+        other_round["round"] = "QF" if df.loc[0, "round"] != "QF" else "SF"
+        same_round = df.iloc[[0]].copy()
+        same_round["winner_id"], same_round["loser_id"] = (
+            df.loc[0, "loser_id"],
+            df.loc[0, "winner_id"],
+        )
+        pd.concat([df, other_round, same_round]).to_csv(f, index=False, lineterminator="\n")
+
+    ds = _write(tmp_path, "atp", matches=edit)
+    assert ds.matches["flag_duplicate_key"].sum() == 2  # row 0 and its same-round repeat

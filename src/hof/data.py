@@ -86,7 +86,7 @@ FLAGS = {
         "flag_self_match": "winner_id equals loser_id (e.g. 'Unknown' vs 'Unknown')",
         "flag_unknown_player": "a player is recorded as 'Unknown'",
         "flag_bye": "the 'opponent' is a bye, not a player, so no match was played",
-        "flag_duplicate_key": "another row has the same tour, tourney_id and match_num",
+        "flag_duplicate_key": "another row has the same tour, tourney_id, round and match_num",
         "flag_impossible_value": "a number column held text (now empty) or is negative (kept)",
     },
     "rankings": {
@@ -214,7 +214,8 @@ def _matches(path: Path, tour: str) -> pd.DataFrame:
     df["flag_self_match"] = df["winner_id"] == df["loser_id"]
     df["flag_unknown_player"] = names.str.contains(r"(?:^|\|)\s*(?:\w\s)?Unknown\s*(?:\||$)")
     df["flag_bye"] = names.str.contains(r"(?:^|\|)\s*Bye\d*\s*(?:\||$)", case=False)
-    df["flag_duplicate_key"] = df.duplicated(["tourney_id", "match_num"], keep=False)
+    # match_num restarts every round, so the round is part of the key (decision 0006)
+    df["flag_duplicate_key"] = df.duplicated(["tourney_id", "round", "match_num"], keep=False)
     df["flag_impossible_value"] = _numbers(df, _MATCH_INTS, "Int64") | _numbers(
         df, _MATCH_FLOATS, "Float64"
     )

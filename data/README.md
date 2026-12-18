@@ -53,7 +53,7 @@ things beyond reading:
 | `flag_self_match` | 3 | 1 | Winner and loser are the same id ("Unknown" vs "Unknown") |
 | `flag_unknown_player` | 90 | 0 | A player recorded as "Unknown" |
 | `flag_bye` | 2 | 0 | The "opponent" is a bye: no match was played |
-| `flag_duplicate_key` | 0 | 32 | Rows sharing tourney_id + match_num but not identical |
+| `flag_duplicate_key` | 0 | 0 | Rows sharing tourney_id + round + match_num (match numbers restart each round). Was 32 WTA rows before the round was added to the key; all were separate matches |
 | `flag_impossible_value` | 2 | 24 | Negative stats or ages, or text in a number column (`"exho"` as a draw size; made empty) |
 | `flag_conflicting_duplicate` (rankings) | 1,198 | 452 | A player with two different ranks in the same week |
 
