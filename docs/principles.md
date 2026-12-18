@@ -16,7 +16,9 @@ the measurement.
   participation be measured rather than assigned subjectively?") and "Era and
   opponent strength" (an empirical question, no preset era bonus).
 - **Adopted:** Jake Matarese, 2026-11-29.
-- **Applied in:** 0004 (event value from field strength, not `tourney_level`).
+- **Applied in:** 0004 (event value from field strength, not `tourney_level`);
+  0006 (no assumed values for unknown opponents or conflicting ranks); 0007
+  (no surfaces copied from other years; no points recomputed with a later system).
 
 ## P2. Keep every observation; weight it by its context
 
@@ -53,4 +55,17 @@ quality flag. Each register row says which.
   audit), §8 ("Third-party sources must be documented and independently
   validated").
 - **Adopted:** Jake Matarese, 2026-11-29.
-- **Applied in:** `data-register.md` ("Gap type").
+- **Applied in:** `data-register.md` ("Gap type"); 0006; 0007.
+
+## P5. Augment first; missing-data rules are the fallback
+
+When a value is missing or wrong, first try to recover the real value from a
+documented source. The rules in the decisions (leave missing, count what can
+be counted) apply only to what can't be recovered. A rule for missing data is
+never a reason to skip the search.
+
+- **Source:** Brief §8 (Sackmann is a starting point; third-party sources
+  documented and validated), P4.
+- **Adopted:** Jake Matarese, 2026-12-18 ("when I say what to do, it's likely
+  a last resort if we can't fix the data").
+- **Applied in:** 0006, 0007 and the augmentation tasks in `data-register.md`.
