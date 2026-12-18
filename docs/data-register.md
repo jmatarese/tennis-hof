@@ -54,6 +54,7 @@ a quality flag per variable; §11: transparent missing-data treatment).
 | Q32 | `draw_size` contradicts the recorded matches at some majors: RG 1972 men (64, 79 matches), AO 1974 men (32, 63), RG 1970 women (32, 63), US Open 1972–73 women (64, 79 and 71). Gap type: `quality` | — | 2026-12-18 (#5 work) | open | #5 |
 | Q33 | WTA `draw_size` missing for most events before 1986 (known for 192 of 848 events in 1967–71). Gap type: `source` | — | 2026-12-18 (#5 work) | open | #5 |
 | Q34 | Rank at match time (`winner_rank`, `loser_rank`) is missing wherever lists are: ATP 0% known before Aug 1973, 9% in 1976 (2 lists); WTA 0% before 1984. Measures like wins over top-10 players can't be built from Sackmann ranks for those years. Gap type: as Q12 | — | 2026-12-18 (#5 work) | open | #5 |
+| Q35 | No retirement or "last significant season" date in the data; any career end must be derived. Checked 2026-12-18 (non-holdout, 200+ tour-level matches, last match by 2020: 682 players): 132 (19%) played 3+ years after their last top-100 year, 50 (7%) 5+ years. Stress tests: Muster last top-100 year 1999, last match 2011; Navratilova 1994 vs 2005; Austin last 20-match season 1983, last match 1994; del Potro 2019 vs 2022. Gap type: `source` (announced retirements exist; "significant factor" is undefined by the ITHF) | — | 2026-12-18 (#6 work) | open | #6 |
 
 ## Augmentation tasks (data to add)
 
@@ -75,3 +76,4 @@ a quality flag per variable; §11: transparent missing-data treatment).
 | A14 | Official ranking points before 1990 (ATP) and 1987 (WTA) | Points-based measures in the early rankings era (Q11) | ATP/WTA ranking archives | decided | 0007 |
 | A15 | Draw sheets for 1968–75 events (complete draws, byes, correct draw sizes) | Separate missing matches from byes; fix draw sizes (Q31–Q33) | Tournament programmes, ITF/ATP/WTA archives, newspapers | open | #5 |
 | A16 | Contemporary year-end rankings for 1968–72 (published lists by tennis writers and magazines) | Only ranking-like record before computer rankings. Expert judgment, not results: kept as a separate, labelled variable if used | Historical publications | open | #5 |
+| A17 | Announced retirement (and comeback) dates per player, with source | A documented career end to compare with data-derived proxies (Q35) | ATP/WTA/ITF news, player profiles, Wikidata | open | #6 |
