@@ -68,7 +68,7 @@ Classify each match by its score string (first match wins):
 | default | `DEF`, `Def.` after at least one game score | win / loss | counts |
 | retirement | `RET`, `Ret.` | win / loss | counts |
 | unfinished | `ABD`, `ABN`, `unfinished` | nothing (both players) | counts |
-| unknown | empty, `UNK`, `NA`, `&nbsp;` | decided in #3 (register Q14, Q15) | decided in #3 |
+| unknown | empty, `UNK`, `NA`, `&nbsp;` | win / loss, flagged `ending unknown` (0006) | counts (0006) |
 | completed | anything else | win / loss | counts |
 
 Counts in v1 (all players): walkover 1,307 ATP / 1,265 WTA; retirement 4,012 /
