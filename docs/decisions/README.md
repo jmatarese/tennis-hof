@@ -21,6 +21,10 @@ readers (and we) can judge the results honestly.
 It also answers "why did we do it this way?" months later, when the paper is
 being written.
 
+General principles that several decisions apply (e.g. "measure, don't
+assign") live in [`../principles.md`](../principles.md); data problems and
+planned additions in [`../data-register.md`](../data-register.md).
+
 ## Status values
 
 - **proposed**: written down, prediction recorded, not yet tested.
