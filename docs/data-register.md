@@ -16,6 +16,9 @@ a quality flag per variable; §11: transparent missing-data treatment).
 - Status: `open` (not decided) · `decided` (rule agreed, not built) ·
   `done` (built and checked) · `wontfix` (decided to leave, with reason).
 
+Descriptive analyses worth reporting (not data problems) are listed in
+[`analyses.md`](analyses.md).
+
 ## Quality problems in the source data
 
 | ID | Problem | Size (ATP / WTA) | Found | Status | Decided in |
