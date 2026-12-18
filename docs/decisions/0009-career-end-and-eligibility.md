@@ -1,6 +1,6 @@
 # 0009: When a career counts as finished (eligibility)
 
-- **Status:** accepted in part. Career end = last *significant* season, measured from the data; the exact definition is set before the full dataset is built. 6b (do later matches count?) is flagged for team discussion. Active players get a provisional score.
+- **Status:** accepted. Career end = last *significant* season, measured from the data; the exact definition is set before the full dataset is built. All matches count in the metrics (6b, tentative). Active players get a provisional score.
 - **Date:** 2026-12-18
 - **Proposed by:** Jake Matarese
 - **Decided by:** Jake Matarese, 2026-12-18 (pending teammate PR review)
@@ -48,19 +48,25 @@ Requirements on the definition:
 - Announced retirement dates (A17) are a check on the definition, not the
   definition.
 
-**6b. Matches after the last significant season: flagged for team
-discussion.** The tension:
+**6b. Matches after the last significant season count in every metric
+(tentative).** The career end decides *when* a player is judged (the
+eligibility clock), not *which matches* are measured. Jake: "a holistic
+approach: if your peak (whether it was 15 years or 2 years) was significant
+enough, then a few comeback matches at the end shouldn't wash it out", and P2
+keeps every match. So:
 
-- Counting them (P2) lets a late tail of losses lower career win % years after
-  the peak, which mixes **longevity** into a **quality** measure.
-- Dropping them drops mainly losses, chosen *because* the player was declining:
-  a selective exclusion that flatters careers (**selection bias**; the same
-  logic that kept retirements as losses in 0005).
+- every match counts, as 0005 already has losses counting;
+- matches after the career end are **flagged** `after_career_end`, and a
+  **sensitivity check** reports how far each player moves without them;
+- **requirement for #10:** the metrics should be built so a short tail can't
+  wash out a peak (e.g. peak windows, capped scoring). A metric where it can is
+  a design problem in the metric, not a reason to drop matches.
 
-Options: count everything; stop career measures at the career end (later
-matches kept and flagged); or design the measures so a tail can't do much
-harm (peak windows, capped scoring), making the choice matter less. Losses do
-count (0005); the question is only where a career's window ends.
+Considered: stopping career measures at the career end (rejected for now: it
+drops mainly losses chosen *because* the player was declining, which is
+**selection bias**, and it is asymmetric, since early-career matches before a
+player was significant would stay in). Revisit with the team if the
+sensitivity check shows large moves.
 
 **6c. Active players get a provisional score**, labelled "career in
 progress". Whether and how they enter calibration or validation is decided in
@@ -81,7 +87,8 @@ season is 1983, last match 1994. About 100 players with 200+ matches played in
   end by up to 12 years); last ranked week (rejected: same problem); last
   significant season measured from data (**chosen**); announced retirement
   dates (kept as a check, A17).
-- **6b:** see above; open.
+- **6b:** count everything with the tail flagged (**chosen, tentative**); stop
+  career measures at the career end (rejected for now, see above).
 - **6c:** exclude active players; score provisionally (**chosen**); score like
   everyone else.
 
@@ -89,7 +96,9 @@ season is 1983, last match 1994. About 100 players with 200+ matches played in
 
 Not an experiment. Expected: for most players the measured career end falls
 within two years of the last match; for the comeback cases above it falls 3–12
-years earlier.
+years earlier. Expected for 6b: dropping post-career matches raises career
+win % by under 1 point for most players and by more for Muster and
+Navratilova.
 
 ## Result
 
@@ -97,6 +106,6 @@ Not applicable until features are built.
 
 ## Decision
 
-6a (approach) and 6c accepted by Jake Matarese on 2026-12-18; the exact
-definition is fixed before the full dataset is built. 6b is flagged for team
-discussion. Final once a teammate approves the PR.
+6a (approach), 6b (tentative) and 6c accepted by Jake Matarese on
+2026-12-18; the exact 6a definition is fixed before the full dataset is built.
+Final once a teammate approves the PR.
