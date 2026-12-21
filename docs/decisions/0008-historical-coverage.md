@@ -56,11 +56,47 @@ Not yet set. Draft candidates, for Jake and the team to fix or replace:
 2. **Opponents identified:** at least X% of matches name both players (Q2).
 3. **Field strength measurable:** the 0004 field-strength measure can be
    computed for the majors and the biggest events of each year.
-4. **Accuracy:** in the audit sample, Sackmann's results agree with an
-   independent source in at least X% of matches.
+4. **Accuracy:** in the random validation sample (step 3 below), the
+   augmented results agree with an independent source in at least X% of
+   matches.
 
 If a criterion fails, 1968–71 is treated separately (e.g. reduced
 comparability with a sensitivity analysis), not dropped (P2).
+
+**The criteria are judged after augmentation (added 2026-12-21, Jake).** The
+audit runs in three steps:
+
+1. **Scouting audit** (Brief §13 step 3): a small purposive sample (stress
+   tests plus a deliberate mix of eras, tours and levels of player) checked
+   against outside sources. It finds which sources exist and what is fixable,
+   so it decides *what to augment*. It gives no error rate (a hand-picked
+   sample isn't representative).
+2. **Augment** from the sources step 1 found (P5).
+3. **Validation check:** 25–30 players drawn **at random** (stratified by
+   era so 1968–71 is well represented; holdout players excluded, 0001), whose
+   *augmented* records are checked against outside sources. A random sample
+   gives an unbiased error rate with a confidence interval (**random vs
+   purposive sampling**). The criteria above are judged here.
+
+So 1968–71 is judged on the best data we could build, not on Sackmann's
+files as they stand. Sackmann's data is one source, not the reference.
+
+**Reference rates for setting the thresholds** (snapshot v1, all players,
+tour-level, byes and Davis Cup excluded; internal consistency only, so a
+missing whole event or missing first-round matches can't show up here):
+
+| % | 1967–71 | 1970s | 1980s | 1990s | 2000s | 2010s | 2020s |
+|---|---|---|---|---|---|---|---|
+| Draws complete, ATP (every round after the first full) | 93.7 | 98.5 | 99.0 | 100 | 100 | 100 | 99.0 |
+| Draws complete, WTA | 84.1 | 89.7 | 97.5 | 99.5 | 99.8 | 99.8 | 99.1 |
+| Both opponents named, ATP / WTA | 99.5 / 100 | 100 / 100 | 100 / 100 | 100 | 100 | 100 | 100 |
+| Surface known, ATP / WTA | 94.8 / 97.0 | 96.3 / 91.3 | 100 / 92.3 | 100 | 100 | 100 | 100 |
+| Ranks at match time, ATP / WTA | 0 / 0 | 40 / 0 | 73 / 39 | 98.5 / 97.0 | 99.6 / 98.9 | 99.7 / 99.6 | 99.7 / 99.5 |
+
+The benchmark era (1990s on) sits at about 99–100%. Jake's view: a
+threshold near the benchmark (he mentioned something like 99.7%), not a loose
+one like 90%; the exact numbers are for the team. The WTA
+gap is not only 1968–71: the 1970s are at 90%.
 
 ## Options considered
 
