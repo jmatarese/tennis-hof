@@ -56,7 +56,7 @@ Not yet set. Draft candidates, for Jake and the team to fix or replace:
 2. **Opponents identified:** at least X% of matches name both players (Q2).
 3. **Field strength measurable:** the 0004 field-strength measure can be
    computed for the majors and the biggest events of each year.
-4. **Accuracy:** in the random validation sample (step 3 below), the
+4. **Accuracy:** in the random check (step 2 below), the
    augmented results agree with an independent source in at least X% of
    matches.
 
@@ -64,19 +64,24 @@ If a criterion fails, 1968–71 is treated separately (e.g. reduced
 comparability with a sensitivity analysis), not dropped (P2).
 
 **The criteria are judged after augmentation (added 2026-12-21, Jake).** The
-audit runs in three steps:
+audit has two steps:
 
-1. **Scouting audit** (Brief §13 step 3): a small purposive sample (stress
-   tests plus a deliberate mix of eras, tours and levels of player) checked
-   against outside sources. It finds which sources exist and what is fixable,
-   so it decides *what to augment*. It gives no error rate (a hand-picked
-   sample isn't representative).
-2. **Augment** from the sources step 1 found (P5).
-3. **Validation check:** 25–30 players drawn **at random** (stratified by
-   era so 1968–71 is well represented; holdout players excluded, 0001), whose
-   *augmented* records are checked against outside sources. A random sample
-   gives an unbiased error rate with a confidence interval (**random vs
-   purposive sampling**). The criteria above are judged here.
+1. **Augment as much as possible** (P5), working from the data register's
+   list of known problems (Q1–Q38) and sources to find (A1–A17) and the
+   reference rates below. These already say where the data is weak, so no
+   separate scouting round is run first.
+2. **Random check** (this is the Brief §13 step 3 "data audit on a small
+   diverse sample"): 25–30 players drawn **at random** (stratified by era so
+   1968–71 is well represented; holdout players excluded, 0001). Their
+   *augmented* records are checked against independent sources. Internal
+   checks can find gaps but not wrong results (a match recorded the wrong way
+   round); only an outside source can. A random sample gives an unbiased error
+   rate with a confidence interval (**random vs purposive sampling**). The
+   criteria above are judged here.
+
+If a period fails, it is flagged and treated separately with a sensitivity
+analysis (above); we don't loop back, except for a cheap, obvious fix the
+check reveals, which is logged.
 
 So 1968–71 is judged on the best data we could build, not on Sackmann's
 files as they stand. Sackmann's data is one source, not the reference.
