@@ -25,7 +25,17 @@ ballot timing). So:
     valid result (Brief §16);
   - **(iv) a stability band** on top: for each player, the share of reasonable
     specifications (peak windows, weights, era adjustments) under which they
-    clear the boundary;
+    clear the boundary. **Missing-data assumptions are one of these
+    specifications** (added 2026-12-21, Jake): "we conduct similar
+    sensitivity analyses to determine whether a player's eligibility
+    classification remains stable under different plausible missing-data
+    assumptions." Whatever is still missing after augmentation and the audit
+    (0007, 0008) is filled by each plausible fallback in turn (e.g. leave
+    missing, Elo-type rating, expert year-end lists), and the report says
+    whose verdict depends on the choice (**sensitivity analysis for missing
+    data**; a **tipping-point analysis** asks how far the missing values would
+    have to lean to flip a verdict). Single-rule checks already planned (0005
+    walkovers, 0006 unknown endings, 0009 comeback tails) are special cases;
   - **(i) the Hall's automatic-ballot rule** (5 majors, or 3 majors and 13
     weeks at No. 1; `ithf_rule` in `src/hof/model.py`) kept as a simple
     baseline to compare against.
