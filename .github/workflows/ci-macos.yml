@@ -1,0 +1,35 @@
+# Weekly check on macOS (plus a manual button). Kept out of ci.yml so that a
+# macOS runner problem cannot turn every PR red or send failure emails.
+# Run it by hand: GitHub → Actions → "CI (macOS)" → Run workflow.
+name: CI (macOS)
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: check (macos-latest)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.3.0
+        with:
+          enable-cache: true
+      - run: uv run hof check
+
+  setup:
+    name: setup script (macos-latest)
+    runs-on: macos-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          git config --global user.name "CI"
+          git config --global user.email "ci@example.com"
+      - run: bash scripts/setup.sh
